@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>InboxShield - Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #101c36;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #101c36;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #101c36;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #101c36;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>InboxShield</h2>
+    <p>Create your account</p>
+
+    <form method="POST">
+
+        <input type="text" name="name"
+               placeholder="Full Name" required>
+
+        <input type="email" name="email"
+               placeholder="Email Address" required>
+
+        <input type="password" name="password"
+               placeholder="Password (minimum 8 characters)"
+               minlength="8" required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>Already registered?
+        <a href="/login">Login</a>
+    </p>
+
+</div>
+
+</body>
+</html>

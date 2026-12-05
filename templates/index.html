@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InboxShield | Email Protection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2>🛡 InboxShield</h2>
+
+    <p class="sidebar-label">WORKSPACE</p>
+
+    <nav>
+        <a class="active" href="/">▦ &nbsp; Dashboard</a>
+        <a href="#emails">✉ &nbsp; All Emails</a>
+        <a href="#analytics">▤ &nbsp; Analytics</a>
+        <a href="#protection">◈ &nbsp; Protection</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <span class="online-dot"></span>
+        AI-Powered Email Protection
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="/logout" style="color: #ff6b6b; text-decoration: none;">
+            ↪ &nbsp; Logout
+        </a>
+    </div>
+
+</div>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div>
+                <h1>Email Dashboard</h1>
+                <p>Monitor, analyse and protect your recruitment emails.</p>
+            </div>
+
+            <div class="header-actions">
+
+                <span class="system-status">
+                    <span class="online-dot"></span>
+                    System Active
+                </span>
+
+                <button onclick="showEmailForm()">
+                    + Add Email
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats" id="analytics">
+
+            <div class="card stat-card">
+
+                <div class="stat-top">
+                    <p>Total Emails</p>
+                    <span class="stat-icon blue">✉</span>
+                </div>
+
+                <h2 id="totalEmails">0</h2>
+                <small>Emails analysed</small>
+
+            </div>
+
+
+            <div class="card stat-card">
+
+                <div class="stat-top">
+                    <p>Safe Emails</p>
+                    <span class="stat-icon green">✓</span>
+                </div>
+
+                <h2 id="safeEmails">0</h2>
+                <small>Low-risk emails</small>
+
+            </div>
+
+
+            <div class="card stat-card">
+
+                <div class="stat-top">
+                    <p>Suspicious Emails</p>
+                    <span class="stat-icon red">⚠</span>
+                </div>
+
+                <h2 id="suspiciousEmails">0</h2>
+                <small>Emails requiring attention</small>
+
+            </div>
+
+        </section>
+
+        <!-- Visual Analytics -->
+<section class="analytics-section" id="analytics">
+
+    <div class="section-title">
+        <h2>Visual Analytics</h2>
+        <span>Email Insights</span>
+    </div>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <h3>Email Category Distribution</h3>
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Email Risk Distribution</h3>
+            <canvas id="riskChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- PROTECTION SECTION -->
+        <div class="section-title" id="protection">
+
+            <div>
+                <h2>Security Monitoring</h2>
+                <p>Automated email threat monitoring</p>
+            </div>
+
+            <span class="protection-badge">
+                ◈ Protection Enabled
+            </span>
+
+        </div>
+
+
+        <!-- EMAIL FLOOD PROTECTION -->
+        <section class="email-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>⚡ Email Flood Protection</h2>
+                    <p>Monitor unusual email activity.</p>
+                </div>
+
+                <button onclick="checkFlood()">
+                    Check Activity
+                </button>
+
+            </div>
+
+            <div id="floodStatus">
+                Checking email activity...
+            </div>
+
+        </section>
+
+
+        <!-- EMAIL CAMPAIGN DETECTION -->
+        <section class="email-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>◈ Email Campaign Detection</h2>
+                    <p>Identify similar or repeated email campaigns.</p>
+                </div>
+
+                <button onclick="checkCampaigns()">
+                    Analyse Emails
+                </button>
+
+            </div>
+
+            <div id="campaignStatus">
+                Click Analyse Emails to detect similar email campaigns.
+            </div>
+
+        </section>
+
+
+        <!-- RECENT EMAILS -->
+        <section class="email-section" id="emails">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>✉ Recent Emails</h2>
+                    <p>Review your received and analysed emails.</p>
+                </div>
+
+                <button class="secondary-button" onclick="loadEmails()">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <div id="emailList">
+                Loading emails...
+            </div>
+
+        </section>
+
+
+        <!-- ADD EMAIL FORM -->
+        <section class="email-form" id="emailForm">
+
+            <h2>Add Sample Email</h2>
+
+            <p>Enter email details to analyse them using InboxShield.</p>
+
+            <input
+                type="email"
+                id="sender"
+                placeholder="Sender email"
+            >
+
+            <input
+                type="text"
+                id="subject"
+                placeholder="Email subject"
+            >
+
+            <textarea
+                id="body"
+                placeholder="Email content"
+            ></textarea>
+
+            <button onclick="addEmail()">
+                Analyse & Save Email
+            </button>
+
+            <button class="cancel" onclick="hideEmailForm()">
+                Cancel
+            </button>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            InboxShield © 2026 | Smart Recruitment Email Protection
+        </footer>
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
